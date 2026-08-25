@@ -54,9 +54,21 @@
     </tr>
     <tr>
       <td>위치 정보</td>
-      <td>기기의 GPS 좌표(앱 사용 중에만)</td>
-      <td>주변 문화 공간 검색, 방문 인증</td>
+      <td>기기의 GPS 좌표</td>
+      <td>주변 문화 공간 검색, 방문 인증, (알림 동의 시) 근처 문화 공간 도착 알림</td>
       <td>탈퇴 시까지 (방문 기록 형태)</td>
+    </tr>
+    <tr>
+      <td>이용자 생성 콘텐츠</td>
+      <td>피드 게시물 본문·사진, 댓글, 해시태그, 좋아요, 다이렉트 메시지(1:1) 내용, 친구 관계</td>
+      <td>소셜 기능 제공, 신고 및 분쟁 처리</td>
+      <td>삭제 시 또는 탈퇴 시까지</td>
+    </tr>
+    <tr>
+      <td>푸시 알림</td>
+      <td>APNs 기기 토큰, 플랫폼 구분(iOS)</td>
+      <td>알림 발송</td>
+      <td>알림 해제 또는 탈퇴 시까지</td>
     </tr>
     <tr>
       <td>이용 기록</td>
@@ -75,7 +87,19 @@
 
 <div class="note">
   <strong>카메라 및 사진</strong><br>
-  카메라는 AR 콘텐츠 표시와 전시물 인식을 위해 기기 내에서만 실시간 처리되며, 카메라 영상 자체는 서버로 전송·저장되지 않습니다. 사진 접근 권한은 이용자가 촬영한 AR 사진을 기기 앨범에 저장할 때만 사용됩니다.
+  <strong>AR 실시간 영상:</strong> 카메라는 AR 콘텐츠 표시와 전시물 인식을 위해 기기 내에서만 실시간 처리되며, 카메라 영상 자체는 서버로 전송·저장되지 않습니다.<br>
+  <strong>앨범 저장:</strong> 사진 접근 권한은 이용자가 촬영한 AR 사진을 기기 앨범에 저장할 때 사용됩니다.<br>
+  <strong>피드 업로드:</strong> 다만 이용자가 <em>직접 선택해</em> 피드나 다이렉트 메시지에 올린 사진은 서버(Supabase)에 저장되어 공개 범위에 따라 다른 이용자에게 표시됩니다. 이는 이용자의 명시적 행위로만 이루어지며, 게시물 삭제 시 함께 삭제됩니다.
+</div>
+
+<div class="note">
+  <strong>위치 정보의 백그라운드 이용</strong><br>
+  이용자가 <strong>알림 수신에 동의한 경우에 한해</strong>, 앱이 실행 중이 아니어도 근처 문화 공간 도착을 알려드리기 위해 iOS의 위치 권한 '항상 허용'을 요청합니다. 이때 사용하는 방식은 다음 두 가지로 한정됩니다.
+  <ul>
+    <li><strong>지오펜스(구역 감시):</strong> 가까운 문화 공간 최대 20곳 주변 반경 500m를 등록해 두고, 그 구역에 <em>진입할 때만</em> iOS가 앱을 깨웁니다.</li>
+    <li><strong>중요 위치 변경 감지:</strong> 이동이 있을 때만 감시 구역을 갱신합니다.</li>
+  </ul>
+  앱은 이용자의 위치를 <strong>연속적으로 추적하거나 이동 경로를 실시간으로 수집하지 않습니다</strong>(<code>allowsBackgroundLocationUpdates</code> 비활성). 알림을 끄면 백그라운드 위치 이용도 함께 중지되며, iOS <strong>설정 &gt; MAISA &gt; 위치</strong>에서 '앱을 사용하는 동안'으로 언제든 낮출 수 있습니다.
 </div>
 
 <h2>2. 개인정보의 처리 및 보유 기간</h2>
@@ -98,6 +122,7 @@
   <li>법령의 규정에 의거하거나, 수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우</li>
 </ul>
 <p>제휴 문화 기관에는 <strong>개인을 식별할 수 없는 통계 형태의 데이터만</strong> 제공되며, 개별 이용자의 신원 정보는 포함되지 않습니다.</p>
+<p>다만 이용자가 공개로 올린 피드 게시물·사진·댓글과 닉네임·프로필 이미지는 서비스의 성격상 다른 이용자에게 보입니다. 다이렉트 메시지는 이용자와 상대방에게만 보입니다.</p>
 
 <h2>4. 개인정보 처리의 위탁</h2>
 <table>
@@ -139,6 +164,7 @@
   <tbody>
     <tr><td>카메라</td><td>필수</td><td>AR 콘텐츠 표시 및 전시물 인식</td></tr>
     <tr><td>위치(앱 사용 중)</td><td>선택</td><td>주변 문화 공간 검색 및 방문 인증</td></tr>
+    <tr><td>위치(항상)</td><td>선택</td><td>알림 동의 시에만 요청. 근처 문화 공간 도착 알림(지오펜스)</td></tr>
     <tr><td>사진 추가</td><td>선택</td><td>촬영한 AR 사진의 앨범 저장</td></tr>
     <tr><td>알림</td><td>선택</td><td>전시 소식 및 서비스 안내</td></tr>
   </tbody>
@@ -194,16 +220,28 @@
 <h2>1. Information We Collect</h2>
 <ul>
   <li><strong>Account:</strong> email address, nickname, optional profile image — for identification and support.</li>
-  <li><strong>Location (While Using the App):</strong> GPS coordinates — for nearby venue discovery and visit verification. We do not track location in the background.</li>
+  <li><strong>Location:</strong> GPS coordinates — for nearby venue discovery, visit verification, and (only if you enable notifications) arrival alerts. See "Background Location" below.</li>
   <li><strong>Usage records:</strong> venues visited, exhibits recognized, AR characters collected, dwell time, interaction events — for in-app history, service improvement, and aggregate reports to partner institutions.</li>
+  <li><strong>User-generated content:</strong> feed posts and photos, comments, hashtags, likes, direct message content, and friend relationships — for social features and abuse handling.</li>
+  <li><strong>Push notifications:</strong> APNs device token and platform identifier — to deliver notifications.</li>
   <li><strong>Device information:</strong> device model, OS version, app version, crash logs.</li>
 </ul>
 
+<h2>1a. Background Location</h2>
+<p><strong>Only if you opt in to notifications</strong>, the app requests iOS "Always" location authorization so it can alert you when you arrive near a cultural venue. It is used in exactly two limited ways:</p>
+<ul>
+  <li><strong>Geofencing:</strong> up to 20 nearby venues are registered as 500 m regions; iOS wakes the app <em>only on entry</em>.</li>
+  <li><strong>Significant-change monitoring:</strong> used solely to refresh which regions are registered.</li>
+</ul>
+<p>The app does <strong>not</strong> continuously track your location or collect your movement path in the background (<code>allowsBackgroundLocationUpdates</code> is disabled). Turning off notifications also stops background location use, and you can downgrade the permission to "While Using the App" at any time in <strong>Settings &gt; MAISA &gt; Location</strong>.</p>
+
 <h2>2. Camera and Photos</h2>
-<p>The camera feed is processed on-device in real time for AR rendering and exhibit recognition. Camera imagery is never transmitted to or stored on our servers. Photo library access is used solely to save AR photos you capture.</p>
+<p>The live camera feed is processed on-device in real time for AR rendering and exhibit recognition. <strong>The camera feed itself is never transmitted to or stored on our servers.</strong> Photo library access is used to save AR photos you capture to your own album.</p>
+<p>Separately, photos that <em>you explicitly choose</em> to attach to a feed post or a direct message are uploaded to our servers (Supabase) and shown to other users according to the post's visibility. This happens only through your deliberate action, and the image is deleted when you delete the post.</p>
 
 <h2>3. Sharing</h2>
 <p>We do not sell or share personal information with third parties for advertising purposes. Partner institutions receive only aggregated, de-identified statistics. Disclosure occurs only with your consent or when required by law.</p>
+<p>Content you post publicly — feed posts, photos, comments, and your nickname and profile image — is visible to other users of the service by design. Direct messages are visible only to you and the recipient.</p>
 
 <h2>4. Processors and International Transfer</h2>
 <p>We use Supabase, Inc. for database, authentication, and hosting, and Apple Inc. for app distribution and in-app purchases. Data may be stored on servers located outside the Republic of Korea, transmitted over encrypted connections.</p>
