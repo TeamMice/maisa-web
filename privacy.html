@@ -41,6 +41,18 @@
 
 <h2>1. 수집하는 개인정보 항목 및 이용 목적</h2>
 
+<section id="school-features">
+<h3>iOS 1.0.12 학습·학교 기능 안내 · 2026년 12월 15일</h3>
+<p>아래 내용은 해당 버전의 기능을 이용할 때 적용되는 구체적인 처리 안내입니다. iOS 1.0.11부터 공개 피드·게시·리포스트 기능은 제공하지 않습니다. 아래 기존 피드 관련 설명은 해당 기능을 제공하는 다른 버전의 이용 기록에 관한 내용입니다.</p>
+<ul>
+  <li><strong>학습자 등록(선택):</strong> 계정에 학교, 등록 연도, 학년, 반, 번호, 이름을 연결해 학교별 학습자와 채팅 이용 자격을 구분합니다. 등록 코드는 학교 확인에 사용합니다. 실명·학년·반·번호는 공개 프로필이나 다른 채팅 참여자에게 표시하지 않습니다.</li>
+  <li><strong>학습 기록:</strong> 등록한 학습자의 조사한 캐릭터, 조사 시각, 문제와 선택 답안, 정오답, 응답 시간, 시도 횟수와 최초 정답 차수를 저장해 학습 진행 현황을 제공합니다. 학습자 정보와 기록은 권한이 있는 운영자가 관리할 수 있으며 일반 이용자는 다른 학습자의 기록을 조회할 수 없습니다. 설정에서 학습자 등록을 해제하거나 회원 탈퇴하면 연결된 조사·퀴즈 기록을 삭제합니다.</li>
+  <li><strong>학교 채팅:</strong> 같은 학교 코드로 등록한 참여자에게 프로필 닉네임, 메시지 본문, 전송 시각을 표시합니다. 서버에는 작성자 계정과 학교를 함께 저장합니다. 메시지는 본인이 삭제하거나 회원 탈퇴할 때까지 보관하며 학습자 등록 해제만으로 기존 메시지가 삭제되지는 않습니다. 신고 시 메시지 사본과 사유를 신고 처리용으로 별도 보관하므로, 원문을 삭제해도 신고 기록은 관련 계정·메시지 기록의 삭제 전까지 남을 수 있습니다. 삭제 문의는 아래 연락처로 접수할 수 있습니다.</li>
+  <li><strong>바이옴 위치 공유(선택):</strong> 이용자가 공유를 켰을 때만 전시실 안에서 앱이 추정한 수호자 좌표·방향을 서버에 전송하고, 같은 학교 코드·같은 전시실에서 공유 중인 참여자에게 임시 수호자 이름과 함께 표시합니다. 다른 참여자에게 GPS 좌표, 실명, 학년·반·번호는 보내지 않습니다. 공유 종료·화면 이탈·앱 비활성화 시 공유를 중단합니다. 표시 좌표는 마지막 갱신 후 10초까지만 유효하며, 종료 시 비우고 비정상 종료로 남은 좌표는 매분 정리합니다. 재전송 방지를 위한 세션 식별 정보는 최대 약 31분 뒤 삭제합니다. 실제 사람의 정확한 위치나 안전 확인 수단은 아닙니다.</li>
+</ul>
+<p>이 기능의 데이터도 Supabase에 암호화 전송하여 저장·처리하며, 광고 추적에 사용하지 않습니다. 학습자 등록과 위치 공유는 선택할 수 있고, 설정의 학습자 등록 화면 및 바이옴의 ‘함께 있는 친구’ 메뉴에서 변경하거나 중단할 수 있습니다.</p>
+</section>
+
 <table>
   <thead>
     <tr><th>구분</th><th>수집 항목</th><th>이용 목적</th><th>보유 기간</th></tr>
@@ -231,6 +243,17 @@
 <p class="meta">Effective: August 25, 2026 · Last revised: August 31, 2026</p>
 
 <h2>1. Information We Collect</h2>
+<section id="school-features-en">
+<h3>iOS 1.0.12 learning and school features · December 15, 2026</h3>
+<p>The following explains processing when these version-specific features are used. Public feeds, posting and reposting are disabled on iOS from version 1.0.11. Existing feed references below concern records from other versions that offer those features.</p>
+<ul>
+  <li><strong>Optional learner registration:</strong> school, academic year, grade, class, student number and name are linked to the account to identify learners and authorize school chat. The registration code identifies the school. Learner names and class details are not shown in public profiles or to chat peers.</li>
+  <li><strong>Learning records:</strong> investigated characters and times, questions, selected answers, correctness, response time, attempts and first-correct-attempt counts are stored to provide progress information. Authorized operators can manage these records; ordinary users cannot query other learners' records. Removing learner registration in Settings or deleting the account deletes the associated investigation and quiz records.</li>
+  <li><strong>School chat:</strong> profile nicknames, message text and sending times are visible to participants registered with the same school code. Sender accounts and school identifiers are stored on the server. Messages remain until the sender deletes them or deletes the account; unregistering as a learner alone does not delete sent messages. Reports retain a separate message snapshot and reason for moderation, which may remain after the original text is removed until the related account/message records are deleted. Contact us below for deletion enquiries.</li>
+  <li><strong>Optional biome presence:</strong> only while sharing is enabled, estimated guardian coordinates and direction within an exhibition are sent to the server and shown with a temporary guardian name to sharing participants in the same registered school and exhibition. GPS coordinates, real names and class details are not sent to peers. Sharing stops when disabled, on leaving the screen or when the app becomes inactive. Displayed positions expire after 10 seconds without an update. Leaving clears coordinates; stale coordinates are cleaned every minute. Session identifiers used to reject late requests are removed within approximately 31 minutes. Presence is not a precise real-world location or a safety monitoring service.</li>
+</ul>
+<p>These data are also transmitted over encrypted connections to Supabase for storage and processing, not advertising tracking. Registration and sharing are optional and can be changed or stopped in Learner Registration in Settings and the biome participant menu.</p>
+</section>
 <ul>
   <li><strong>Account:</strong> email address, name, nickname, optional phone number, optional profile image — for identification and support.</li>
   <li><strong>Location:</strong> GPS coordinates — for nearby venue discovery, visit verification, and (only if you enable notifications) arrival alerts. See "Background Location" below.</li>
